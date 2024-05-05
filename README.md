@@ -51,7 +51,7 @@ class TestClass:
 
 
 ## PyTest Fixtures
-```
+```python
 class TestClass:
     """
     TestClass for demonstrating Pytest features.
