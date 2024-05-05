@@ -22,23 +22,32 @@ To install Pytest, follow these simple steps:
 
 ## PyTest Naming Conventions
 
-'''py
+PyTest follows specific naming conventions for test files, classes, and methods. Adhering to these conventions ensures clarity and consistency across your test suite.
+
+1. **File Names**:
+    - Test files should start with `test_` or end with `_test.py`. For example, `test_example.py` or `example_test.py`.
+
+2. **Class Names**:
+    - Test classes should start with "Test". For example, `TestClass`.
+
+3. **Test Method Names**:
+    - Test methods should start with "test". For instance, `test_method1()`, `test_method2()`, etc. 
+    - PyTest identifies methods starting with "test" as test cases.
+
+## Example
+```python
 class TestClass:
-    """
-    1. File names should starting with test_ or ending with _test , as in test_example.py or example_test.py
-    2. Class name should start with “Test”, as in TestExample
-    3. Test method names should start with “test”, as in test_example(), else the method won't be considered as test method.
-    """
+    """Example test class following PyTest naming conventions."""
 
-    def test_Method1(self):
-        print("this is test method 1")
+    def test_method1(self):
+        print("This is test method 1")
 
-    def test_Method2(self):
-        print("this is test method 2")
+    def test_method2(self):
+        print("This is test method 2")
 
-    def test_Method3(self):
-        print("this is test method 3")   
-'''
+    def test_method3(self):
+        print("This is test method 3")
+
 
 ### ->PyTest Test case
 
