@@ -32,7 +32,6 @@ PyTest follows specific naming conventions for test files, classes, and methods.
 
 3. **Test Method Names**:
     - Test methods should start with "test". For instance, `test_method1()`, `test_method2()`, etc. 
-    - PyTest identifies methods starting with "test" as test cases.
 
 ## Example
 ```python
