@@ -50,9 +50,72 @@ class TestClass:
 ```
 
 
-### ->PyTest Test case
+## PyTest Fixtures
+```
+class TestClass:
+    """
+    TestClass for demonstrating Pytest features.
 
-### ->PyTest Fixtures
+    Pytest allows us to use fixtures to set up and tear down test environments easily.
+    """
+
+    @pytest.fixture()  # This fixture will be executed before and after every test method.
+    def setup(self):
+        """
+        Fixture for setting up test environment.
+        
+        This method will be executed before and after every test method. 
+        Code above the 'yield' keyword is executed before the test, 
+        and code below the keyword is executed after the test.
+
+        Returns:
+            None
+        """
+        # executed before every test method.
+        print("\nLaunching browser...")
+        print("Open application...")
+
+        yield  # This statement acts as a separator, the code after it is executed after the test.
+        
+        # executed after every test method
+        print("Closing browser")
+
+    def test_Signup(self, setup):
+        """
+        Test method for Signup feature.
+
+        Args:
+            setup: Fixture to set up test environment.
+
+        Returns:
+            None
+        """
+        print("This is Signup Test")
+
+    def test_Login(self, setup):
+        """
+        Test method for Login feature.
+
+        Args:
+            setup: Fixture to set up test environment.
+
+        Returns:
+            None
+        """
+        print("This is Login Test")
+
+    def test_Search(self, setup):
+        """
+        Test method for Search feature.
+
+        Args:
+            setup: Fixture to set up test environment.
+
+        Returns:
+            None
+        """
+        print("This is Search Test")
+```
 
 ### ->How to use common Fixtures in Multiple Modules
 
