@@ -81,39 +81,12 @@ class TestClass:
         print("Closing browser")
 
     def test_Signup(self, setup):
-        """
-        Test method for Signup feature.
-
-        Args:
-            setup: Fixture to set up test environment.
-
-        Returns:
-            None
-        """
         print("This is Signup Test")
 
     def test_Login(self, setup):
-        """
-        Test method for Login feature.
-
-        Args:
-            setup: Fixture to set up test environment.
-
-        Returns:
-            None
-        """
         print("This is Login Test")
 
     def test_Search(self, setup):
-        """
-        Test method for Search feature.
-
-        Args:
-            setup: Fixture to set up test environment.
-
-        Returns:
-            None
-        """
         print("This is Search Test")
 ```
 
