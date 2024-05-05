@@ -47,6 +47,7 @@ class TestClass:
 
     def test_method3(self):
         print("This is test method 3")
+```
 
 
 ### ->PyTest Test case
