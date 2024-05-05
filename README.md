@@ -59,7 +59,7 @@ class TestClass:
     Pytest allows us to use fixtures to set up and tear down test environments easily.
     """
 
-    @pytest.fixture()  # This fixture will be executed before and after every test method.
+    @pytest.fixture()  # This fixture is a Decorators function that will be executed before and after every test method.
     def setup(self):
         """
         Fixture for setting up test environment.
