@@ -56,6 +56,8 @@ In Pytest, a "fixture" is a function or method that sets up a test environment b
 Fixtures are defined using the @pytest.fixture decorator in Python. When a test function needs to use a fixture, it can request it as an argument, and Pytest will automatically invoke the fixture function and pass its return value to the test function.
 
 ```python
+import pytest
+
 class TestClass:
     """
     TestClass for demonstrating Pytest features.
@@ -63,7 +65,7 @@ class TestClass:
     Pytest allows us to use fixtures to set up and tear down test environments easily.
     """
 
-    @pytest.fixture()  # This fixture is a Decorators function that will be executed before and after every test method.
+    @pytest.fixture()  # This fixture will be executed before and after every test method.
     def setup(self):
         """
         Fixture for setting up test environment.
@@ -72,26 +74,54 @@ class TestClass:
         Code above the 'yield' keyword is executed before the test, 
         and code below the keyword is executed after the test.
 
-        Returns:
+        Yields:
             None
         """
         # executed before every test method.
         print("\nLaunching browser...")
         print("Open application...")
 
-        yield  # This statement acts as a separator, the code after it is executed after the test.
+        yield  # This statement acts as a separator; the code after it is executed after the test.
         
         # executed after every test method
         print("Closing browser")
 
     def test_Signup(self, setup):
+        """
+        Test method for Signup feature.
+
+        Args:
+            setup: Fixture to set up test environment.
+
+        Returns:
+            None
+        """
         print("This is Signup Test")
 
     def test_Login(self, setup):
+        """
+        Test method for Login feature.
+
+        Args:
+            setup: Fixture to set up test environment.
+
+        Returns:
+            None
+        """
         print("This is Login Test")
 
     def test_Search(self, setup):
+        """
+        Test method for Search feature.
+
+        Args:
+            setup: Fixture to set up test environment.
+
+        Returns:
+            None
+        """
         print("This is Search Test")
+
 ```
 
 ### ->How to use common Fixtures in Multiple Modules
