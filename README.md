@@ -51,6 +51,10 @@ class TestClass:
 
 
 ## PyTest Fixtures
+In Pytest, a "fixture" is a function or method that sets up a test environment before a test function runs and tears it down afterward. Fixtures are used to provide a reliable and consistent environment for testing, such as initializing objects, setting up databases, or starting servers.
+
+Fixtures are defined using the @pytest.fixture decorator in Python. When a test function needs to use a fixture, it can request it as an argument, and Pytest will automatically invoke the fixture function and pass its return value to the test function.
+
 ```python
 class TestClass:
     """
