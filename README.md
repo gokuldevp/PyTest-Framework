@@ -172,11 +172,11 @@ def test_case2(setup):
 ```
 
 #### in Pytest, there are several important points to keep in mind:
-1. Scope of fixtures: Fixtures defined in conftest.py have module-level scope by default. This means that they are available to all test modules in the same directory or subdirectories. You can specify different fixture scopes using the scope parameter of @pytest.fixture decorator if needed.
-2. Fixture discovery: Pytest automatically discovers fixtures defined in conftest.py and makes them available to test modules without the need for explicit imports. However, it's essential to ensure that conftest.py is located in a directory that is importable by the test modules.
-3. Fixture naming: Avoid naming conflicts between fixtures defined in conftest.py and fixtures defined in test modules. Pytest follows a specific order of resolution when resolving fixtures, and fixtures defined in test modules take precedence over those defined in conftest.py.
-4. Modularity: Keep conftest.py focused on defining fixtures and other configuration options. Avoid adding test code or other non-configuration-related logic to conftest.py
-5. Scoping considerations: Understand the implications of fixture scoping in conftest.py. Module-level fixtures are re-initialized for each test module, while session-level fixtures are initialized once for the entire test session. Choose the appropriate scope based on the requirements of your tests.
+1. ***Scope of fixtures***: Fixtures defined in conftest.py have module-level scope by default. This means that they are available to all test modules in the same directory or subdirectories. You can specify different fixture scopes using the scope parameter of @pytest.fixture decorator if needed.
+2. ***Fixture discovery***: Pytest automatically discovers fixtures defined in conftest.py and makes them available to test modules without the need for explicit imports. However, it's essential to ensure that conftest.py is located in a directory that is importable by the test modules.
+3. ***Fixture naming***: Avoid naming conflicts between fixtures defined in conftest.py and fixtures defined in test modules. Pytest follows a specific order of resolution when resolving fixtures, and fixtures defined in test modules take precedence over those defined in conftest.py.
+4. ***Modularity***: Keep conftest.py focused on defining fixtures and other configuration options. Avoid adding test code or other non-configuration-related logic to conftest.py
+5. ***Scoping considerations***: Understand the implications of fixture scoping in conftest.py. Module-level fixtures are re-initialized for each test module, while session-level fixtures are initialized once for the entire test session. Choose the appropriate scope based on the requirements of your tests.
 ---
 
 ## Running Pytest Modules
