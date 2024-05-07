@@ -194,7 +194,7 @@ pytest -v -s path/to/module.py::TestClass::test_method_name
 ```cmd
 pytest -v -s modules/test_login.py::TestLogin::test_LoginByFacebook
 ```
-### Pytest command-line options
+#### Pytest command-line options
 1. -v (verbose) :- The -v option stands for "verbose" and is used to increase the verbosity level of the test execution output. When specified, Pytest provides more detailed information about each test case, including the test names, outcomes, and any failure messages. This option is helpful for debugging and understanding the test execution flow.
 2. -s (show output) :- The -s option stands for "show output" and is used to display the output produced by print statements in the test code. By default, Pytest captures the standard output (stdout) during test execution and only displays it if a test fails. However, using -s ensures that the output is shown regardless of the test outcome.
 ---
