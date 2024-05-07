@@ -11,7 +11,8 @@
   - [Running a Specific Test Method](#running-a-specific-test-method)
   - [Pytest Command-Line Options](#pytest-command-line-options)
 - [Grouping Tests](#grouping-tests)
-- [Skipping Tests](skipping-tests)
+- [Skipping Tests](#skipping-tests)
+- [Ordering Tests](#ordering-tests)
 ---
 ## Introduction to PyTest
 * Pytest is a Python testing framework that originated from the PyPy project. It can be used to write various types of software tests, including unit tests, integration tests, end-to-end tests, and functional tests.
