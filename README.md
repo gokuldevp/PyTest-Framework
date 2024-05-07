@@ -10,6 +10,7 @@
   - [Running All the Modules in a Directory or Package](#running-all-the-modules-in-a-directory-or-package)
   - [Running a Specific Test Method](#running-a-specific-test-method)
   - [Pytest Command-Line Options](#pytest-command-line-options)
+- [Grouping Tests](#grouping-tests)
 ---
 ## Introduction to PyTest
 * Pytest is a Python testing framework that originated from the PyPy project. It can be used to write various types of software tests, including unit tests, integration tests, end-to-end tests, and functional tests.
@@ -210,7 +211,51 @@ pytest -v -s modules/test_login.py::TestLogin::test_LoginByFacebook
 2. -s (show output) :- The -s option stands for "show output" and is used to display the output produced by print statements in the test code. By default, Pytest captures the standard output (stdout) during test execution and only displays it if a test fails. However, using -s ensures that the output is shown regardless of the test outcome.
 ---
 
-### ->Grouping Tests
+## Grouping Tests
+* In Pytest, you can use markers to group tests and apply attributes to them. Markers are used to categorize tests based on their characteristics or attributes, such as priority, type, or purpose
+##### Defining Markers
+* You can define markers in your pytest.ini file to create customized markers.
+* For example:
+```ini
+# pytest.ini
+
+[pytest]
+markers =
+    sanity: mark test as a sanity test
+    regression: mark test as a regression test
+```
+##### Applying Markers to Test Classes
+*  You can apply markers to test classes using the @pytest.mark decorator:, in this example, the TestGrouping class is marked as both "sanity" and "regression" tests.
+```python
+import pytest
+
+@pytest.mark.sanity
+@pytest.mark.regression
+class TestGrouping:
+    def test_example1(self):
+        pass
+
+    def test_example2(self):
+        pass
+```
+
+##### Running Tests Based on Markers
+* You can execute tests based on their markers using the -m option followed by the marker name(s) when running Pytest from the command line.
+```cmd
+pytest -v -s -m marker_name path/to/test_file.py
+```
+For example:
+```cmd
+# To execute tests marked as both "sanity" and "regression":
+pytest -v -s -m "sanity and regression" modules/test_grouping.py
+
+# To execute tests marked as "regression" only:
+pytest -v -s -m "regression" modules/test_grouping.py
+
+# To execute tests not marked as "regression":
+pytest -v -s -m "not regression" Part_2/test_grouping.py
+```
+
 
 ### ->Skipping Tests
 
