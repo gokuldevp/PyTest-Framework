@@ -4,7 +4,7 @@
 - [PyTest Installation](#pytest-installation)
 - [PyTest Naming Conventions](#pytest-naming-conventions)
 - [PyTest Fixtures](#pytest-fixtures)
-- [Using Common Fixtures in Multiple Modules](#using-common-fixtures-in-multiple-modules)
+- [Using Common Fixtures in Multiple Modules](#How-to-use-common-Fixtures-in-Multiple-Modules)
 - [Running Pytest Modules](#running-pytest-modules)
   - [Running a Single Module](#running-a-single-module)
   - [Running All the Modules in a Directory or Package](#running-all-the-modules-in-a-directory-or-package)
