@@ -189,7 +189,7 @@ pytest -v -s path/to/module.py
 ```cmd
 pytest -v -s modules\test_login.py
 ```
-#### All the modules in a directory/package
+#### Running All the Modules in a Directory or Package
 ```cmd
 pytest -v -s path/to/directory_or_package
 ```
