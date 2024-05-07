@@ -126,6 +126,7 @@ class TestClass:
 
 ## How to use common Fixtures in Multiple Modules
 * `conftest.py` is a special filename in Pytest that serves as a container for fixtures, hooks, and plugins. It allows you to define fixtures and other configuration options that are automatically discovered and applied to your entire test suite.
+* Using conftest.py allows you to centralize your fixture definitions and make them available to all test modules in your project. It provides a convenient way to share fixtures and other configuration options across your entire test suite.
 
 * Here's how you can use conftest.py to define and share fixtures across multiple test modules:
 
