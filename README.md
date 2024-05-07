@@ -128,7 +128,7 @@ class TestClass:
 * `conftest.py` is a special filename in Pytest that serves as a container for fixtures, hooks, and plugins. It allows you to define fixtures and other configuration options that are automatically discovered and applied to your entire test suite.
 * Using conftest.py allows you to centralize your fixture definitions and make them available to all test modules in your project. It provides a convenient way to share fixtures and other configuration options across your entire test suite.
 
-* Here's how you can use conftest.py to define and share fixtures across multiple test modules:
+#### Here's how you can use conftest.py to define and share fixtures across multiple test modules:
 
 1. Create conftest.py: Create a Python file named conftest.py in your test directory or package.
 ```python
@@ -157,7 +157,7 @@ def test_case2(setup):
     print("Test case 2")
 ```
 
-* in Pytest, there are several important points to keep in mind:
+#### in Pytest, there are several important points to keep in mind:
 1. Scope of fixtures: Fixtures defined in conftest.py have module-level scope by default. This means that they are available to all test modules in the same directory or subdirectories. You can specify different fixture scopes using the scope parameter of @pytest.fixture decorator if needed.
 2. Fixture discovery: Pytest automatically discovers fixtures defined in conftest.py and makes them available to test modules without the need for explicit imports. However, it's essential to ensure that conftest.py is located in a directory that is importable by the test modules.
 3. Fixture naming: Avoid naming conflicts between fixtures defined in conftest.py and fixtures defined in test modules. Pytest follows a specific order of resolution when resolving fixtures, and fixtures defined in test modules take precedence over those defined in conftest.py.
