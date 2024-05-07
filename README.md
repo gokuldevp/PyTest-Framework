@@ -253,7 +253,7 @@ pytest -v -s -m "sanity and regression" modules/test_grouping.py
 pytest -v -s -m "regression" modules/test_grouping.py
 
 # To execute tests not marked as "regression":
-pytest -v -s -m "not regression" Part_2/test_grouping.py
+pytest -v -s -m "not regression" modules/test_grouping.py
 ```
 
 
