@@ -163,11 +163,37 @@ def test_case2(setup):
 3. Fixture naming: Avoid naming conflicts between fixtures defined in conftest.py and fixtures defined in test modules. Pytest follows a specific order of resolution when resolving fixtures, and fixtures defined in test modules take precedence over those defined in conftest.py.
 4. Modularity: Keep conftest.py focused on defining fixtures and other configuration options. Avoid adding test code or other non-configuration-related logic to conftest.py
 5. Scoping considerations: Understand the implications of fixture scoping in conftest.py. Module-level fixtures are re-initialized for each test module, while session-level fixtures are initialized once for the entire test session. Choose the appropriate scope based on the requirements of your tests.
-### ->Run All the Modules in Package
 
-### ->Run Specific Module from a Package
+## Running Pytest Modules
+* Open your command line interface, and follow the below steps
+#### Running a Single Module
+```cmd
+pytest -v -s path/to/module.py
+```
+* Example:
+```cmd
+pytest -v -s modules\test_login.py
+```
+#### All the modules in a directory/package
+```cmd
+pytest -v -s path/to/directory_or_package
+```
+* Example:
+```cmd
+pytest -v -s modules
+```
+#### Running a Specific Test Method
+```cmd
+pytest -v -s path/to/module.py::TestClass::test_method_name
+```
+* Example:
+```cmd
+pytest -v -s modules/test_login.py::TestLogin::test_LoginByFacebook
+```
+### Pytest command-line options
+1. -v (verbose) :- The -v option stands for "verbose" and is used to increase the verbosity level of the test execution output. When specified, Pytest provides more detailed information about each test case, including the test names, outcomes, and any failure messages. This option is helpful for debugging and understanding the test execution flow.
+2. -s (show output) :- The -s option stands for "show output" and is used to display the output produced by print statements in the test code. By default, Pytest captures the standard output (stdout) during test execution and only displays it if a test fails. However, using -s ensures that the output is shown regardless of the test outcome.
 
-### ->Run Specific Test Method from a Module
 
 ### ->Grouping Tests
 
