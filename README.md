@@ -255,10 +255,23 @@ pytest -v -s -m "regression" modules/test_grouping.py
 # To execute tests not marked as "regression":
 pytest -v -s -m "not regression" modules/test_grouping.py
 ```
+---
 
+## Skipping Tests
+* In Pytest, you can skip tests selectively using markers. Skipping tests is useful when certain conditions are not met, or when a particular test is not applicable under certain circumstances.
+* We can skip individual tests or test classes using the `@pytest.mark.skip` decorator:, In this example, the TestExample class and the test_example2() method are marked to be skipped with reasons provided
+```python
+import pytest
 
-### ->Skipping Tests
+@pytest.mark.skip(reason="Test class is not implemented yet")
+class TestExample:
+    def test_example1(self):
+        pass
 
+    @pytest.mark.skip(reason="Test is not implemented yet")
+    def test_example2(self):
+        pass
+```
 ### ->Ordering Tests
 
 ### ->Parallel Testing using pyTest xdist-plugin
