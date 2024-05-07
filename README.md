@@ -51,9 +51,9 @@ class TestClass:
 
 
 ## PyTest Fixtures
-In Pytest, a "fixture" is a function or method that sets up a test environment before a test function runs and tears it down afterward. Fixtures are used to provide a reliable and consistent environment for testing, such as initializing objects, setting up databases, or starting servers.
+* In Pytest, a "fixture" is a function or method that sets up a test environment before a test function runs and tears it down afterward. Fixtures are used to provide a reliable and consistent environment for testing, such as initializing objects, setting up databases, or starting servers.
 
-Fixtures are defined using the @pytest.fixture decorator in Python. When a test function needs to use a fixture, it can request it as an argument, and Pytest will automatically invoke the fixture function and pass its return value to the test function.
+* Fixtures are defined using the @pytest.fixture decorator in Python. When a test function needs to use a fixture, it can request it as an argument, and Pytest will automatically invoke the fixture function and pass its return value to the test function.
 
 ```python
 import pytest
@@ -124,7 +124,10 @@ class TestClass:
 
 ```
 
-### ->How to use common Fixtures in Multiple Modules
+## How to use common Fixtures in Multiple Modules
+- `conftest.py` is a special filename in Pytest that serves as a container for fixtures, hooks, and plugins. It allows you to define fixtures and other configuration options that are automatically discovered and applied to your entire test suite.
+
+- Here's how you can use conftest.py to define and share fixtures across multiple test modules:
 
 ### ->Run All the Modules in Package
 
