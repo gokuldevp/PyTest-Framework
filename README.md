@@ -1,7 +1,7 @@
 # Pytest
 
 ## Introduction to PyTest
-Pytest is a Python testing framework that originated from the PyPy project. It can be used to write various types of software tests, including unit tests, integration tests, end-to-end tests, and functional tests.
+* Pytest is a Python testing framework that originated from the PyPy project. It can be used to write various types of software tests, including unit tests, integration tests, end-to-end tests, and functional tests.
 
 ## PyTest Installation
 To install Pytest, follow these simple steps:
@@ -22,7 +22,7 @@ To install Pytest, follow these simple steps:
 
 ## PyTest Naming Conventions
 
-PyTest follows specific naming conventions for test files, classes, and methods. Adhering to these conventions ensures clarity and consistency across your test suite.
+* PyTest follows specific naming conventions for test files, classes, and methods. Adhering to these conventions ensures clarity and consistency across your test suite.
 
 1. **File Names**:
     - Test files should start with `test_` or end with `_test.py`. For example, `test_example.py` or `example_test.py`.
@@ -125,9 +125,36 @@ class TestClass:
 ```
 
 ## How to use common Fixtures in Multiple Modules
-- `conftest.py` is a special filename in Pytest that serves as a container for fixtures, hooks, and plugins. It allows you to define fixtures and other configuration options that are automatically discovered and applied to your entire test suite.
+* `conftest.py` is a special filename in Pytest that serves as a container for fixtures, hooks, and plugins. It allows you to define fixtures and other configuration options that are automatically discovered and applied to your entire test suite.
 
-- Here's how you can use conftest.py to define and share fixtures across multiple test modules:
+* Here's how you can use conftest.py to define and share fixtures across multiple test modules:
+
+1. Create conftest.py: Create a Python file named conftest.py in your test directory or package.
+```python
+# conftest.py
+
+import pytest
+
+@pytest.fixture
+def setup():
+    print("Common setup code")
+    yield
+    print("Common teardown code")
+```
+
+2. Use fixtures in test modules: You can now use the `setup` fixture in your test modules without importing it explicitly.
+```python
+# test_module1.py
+
+def test_case1(setup):
+    print("Test case 1")
+```
+```python
+# test_module2.py
+
+def test_case2(setup):
+    print("Test case 2")
+```
 
 ### ->Run All the Modules in Package
 
