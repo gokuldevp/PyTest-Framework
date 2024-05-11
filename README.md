@@ -13,6 +13,7 @@
 - [Grouping Tests](#grouping-tests)
 - [Skipping Tests](#skipping-tests)
 - [Ordering Tests](#ordering-tests)
+- [Test Dependency](#test-dependency)
 
 ---
 ## Introduction to PyTest
@@ -305,6 +306,49 @@ def test_second():
 @pytest.mark.run(order=3)
 def test_third():
     pass
+```
+
+---
+
+## Test Dependency
+* Test dependency allows you to specify dependencies between test methods, ensuring that certain tests are executed only after their dependencies have passed. This helps in creating a logical flow of test execution and ensures that tests are run in the correct order.
+
+### Installing the pytest-dependency Plugin
+* Before using test dependency, you need to install the pytest-dependency plugin. You can install it using pip:
+```cmd
+pip install pytest-dependency
+```
+### Using the @pytest.mark.dependency() Decorator
+* You can use the @pytest.mark.dependency() decorator to mark test methods as dependent on other tests. If a depended test method fails, the dependent test method will be skipped.
+* In this example, the test_login(), test_search(), test_advsearch(), and test_logout() methods are marked as dependent on other test methods using the @pytest.mark.dependency(depends=...) decorator.
+```py
+import pytest
+
+class TestClass:
+    """
+    Using the decorator @pytest.mark.dependency() for dependency test methods.
+    If a depended test method fails, the dependent test method will be skipped.
+    """
+
+    @pytest.mark.dependency()
+    def test_openapp(self):
+        assert True
+
+    @pytest.mark.dependency(depends=['TestClass::test_openapp'])
+    def test_login(self):
+        assert True
+
+    @pytest.mark.dependency(depends=['TestClass::test_login'])
+    def test_search(self):
+        assert False
+
+    @pytest.mark.dependency(depends=['TestClass::test_login', 'TestClass::test_search'])
+    def test_advsearch(self):
+        assert True
+
+    @pytest.mark.dependency(depends=['TestClass::test_login'])
+    def test_logout(self):
+        assert True
 ```
 
 ### ->Parallel Testing using pyTest xdist-plugin
