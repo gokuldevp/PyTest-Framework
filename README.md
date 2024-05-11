@@ -233,18 +233,37 @@ markers =
     regression: mark test as a regression test
 ```
 ##### Applying Markers to Test Classes
-*  You can apply markers to test classes using the @pytest.mark decorator:, in this example, the TestGrouping class is marked as both "sanity" and "regression" tests.
+*  You can apply markers to test classes using the @pytest.mark decorator:, in this example, the TestClass class is marked as both "sanity" and "regression" tests.
 ```python
 import pytest
 
-@pytest.mark.sanity
-@pytest.mark.regression
-class TestGrouping:
-    def test_example1(self):
-        pass
+class TestClass:
 
-    def test_example2(self):
-        pass
+    @pytest.mark.sanity
+    @pytest.mark.regression
+    def test_SignupByEmail(self):
+        print("This is Signup by Email...")
+        print("part of sanity and regression")
+        assert True == True
+
+    @pytest.mark.sanity
+    def test_SignupByFacebook(self):
+        print("This is Signup by Facebook...")
+        print("part of sanity")
+        assert True == True
+
+    @pytest.mark.sanity
+    def test_SignupByTwitter(self):
+        print("This is Signup by Twitter...")
+        print("part of sanity")
+        assert True == True
+
+    @pytest.mark.sanity
+    @pytest.mark.regression
+    def test_LoginByEmail(self):
+        print("This is login by Email...")
+        print("part of sanity and regression")
+        assert True == True
 ```
 
 ##### Running Tests Based on Markers
