@@ -285,7 +285,7 @@ class TestExample:
 
 ## Ordering Tests
 * By default the tests will be executed in the order they are defined in the class/module. However, in some cases, we may need to specify a particular order for your tests to run, especially when one test depends on the outcome of another.
-### Using the @pytest.mark.run Marker
+##### Using the @pytest.mark.run Marker
 Pytest provides the @pytest.mark.run(order=...) marker to specify the order of test execution directly in your test functions. This marker allows you to explicitly define the order in which tests should be run.
 * To execute tests in a specific order, you need to use a plugin such as pytest-ordering. First, install the plugin using pip
 ```cmd
@@ -313,12 +313,12 @@ def test_third():
 ## Test Dependency
 * Test dependency allows you to specify dependencies between test methods, ensuring that certain tests are executed only after their dependencies have passed. This helps in creating a logical flow of test execution and ensures that tests are run in the correct order.
 
-### Installing the pytest-dependency Plugin
+##### Installing the pytest-dependency Plugin
 * Before using test dependency, you need to install the pytest-dependency plugin. You can install it using pip:
 ```cmd
 pip install pytest-dependency
 ```
-### Using the @pytest.mark.dependency() Decorator
+##### Using the @pytest.mark.dependency() Decorator
 * You can use the @pytest.mark.dependency() decorator to mark test methods as dependent on other tests. If a depended test method fails, the dependent test method will be skipped.
 * In this example, the test_login(), test_search(), test_advsearch(), and test_logout() methods are marked as dependent on other test methods using the @pytest.mark.dependency(depends=...) decorator.
 ```py
