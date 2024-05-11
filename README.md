@@ -284,12 +284,13 @@ class TestExample:
 
 ## Ordering Tests
 * By default the tests will be executed in the order they are defined in the class/module. However, in some cases, we may need to specify a particular order for your tests to run, especially when one test depends on the outcome of another.
-* Pytest also provides the @pytest.mark.run marker to specify the order of test execution
+### Using the @pytest.mark.run Marker
+Pytest provides the @pytest.mark.run(order=...) marker to specify the order of test execution directly in your test functions. This marker allows you to explicitly define the order in which tests should be run.
 * To execute tests in a specific order, you need to use a plugin such as pytest-ordering. First, install the plugin using pip
 ```cmd
 pip install pytest-ordering
 ```
-* In this example, the order parameter is used to specify the execution order of the tests
+* In this example, the tests are marked with the @pytest.mark.run marker, and the order parameter is used to specify their execution order.
 ```python
 import pytest
 
@@ -305,6 +306,7 @@ def test_second():
 def test_third():
     pass
 ```
+
 ### ->Parallel Testing using pyTest xdist-plugin
 
 ### ->Parameterization
