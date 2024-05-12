@@ -16,11 +16,13 @@
 - [Test Dependency](#test-dependency)
 - [Parallel Execution](#Parallel-Execution)
 
----
-## Introduction to PyTest
-* Pytest is a Python testing framework that originated from the PyPy project. It can be used to write various types of software tests, including unit tests, integration tests, end-to-end tests, and functional tests.
----
+
+# Introduction to PyTest
+
+Pytest is a Python testing framework that originated from the PyPy project. It can be used to write various types of software tests, including unit tests, integration tests, end-to-end tests, and functional tests.
+
 ## PyTest Installation
+
 To install Pytest, follow these simple steps:
 
 1. **Open your command line interface**: Launch your preferred command line interface, such as Terminal (for macOS/Linux) or Command Prompt (for Windows).
@@ -36,11 +38,9 @@ To install Pytest, follow these simple steps:
     ```
     This command will display the version of Pytest installed on your system. If Pytest is properly installed, you should see the version number displayed in the output.
 
----
-
 ## PyTest Naming Conventions
 
-* PyTest follows specific naming conventions for test files, classes, and methods. Adhering to these conventions ensures clarity and consistency across your test suite.
+PyTest follows specific naming conventions for test files, classes, and methods. Adhering to these conventions ensures clarity and consistency across your test suite.
 
 1. **File Names**:
     - Test files should start with `test_` or end with `_test.py`. For example, `test_example.py` or `example_test.py`.
@@ -52,7 +52,8 @@ To install Pytest, follow these simple steps:
     - Test methods should start with "test". For instance, `test_method1()`, `test_method2()`, etc.
     - PyTest identifies methods starting with "test" as test cases.
 
-## Example
+#### Example
+
 ```python
 class TestClass:
     """Example test class following PyTest naming conventions."""
@@ -69,10 +70,12 @@ class TestClass:
 
 ---
 
-## PyTest Fixtures
-* In Pytest, a "fixture" is a function or method that sets up a test environment before a test function runs and tears it down afterward. Fixtures are used to provide a reliable and consistent environment for testing, such as initializing objects, setting up databases, or starting servers.
 
-* Fixtures are defined using the @pytest.fixture decorator in Python. When a test function needs to use a fixture, it can request it as an argument, and Pytest will automatically invoke the fixture function and pass its return value to the test function.
+## PyTest Fixtures
+
+In Pytest, a "fixture" is a function or method that sets up a test environment before a test function runs and tears it down afterward. Fixtures are used to provide a reliable and consistent environment for testing, such as initializing objects, setting up databases, or starting servers.
+
+Fixtures are defined using the @pytest.fixture decorator in Python. When a test function needs to use a fixture, it can request it as an argument, and Pytest will automatically invoke the fixture function and pass its return value to the test function.
 
 ```python
 import pytest
@@ -140,17 +143,17 @@ class TestClass:
             None
         """
         print("This is Search Test")
-
 ```
----
 
-## How to use common Fixtures in Multiple Modules
-* `conftest.py` is a special filename in Pytest that serves as a container for fixtures, hooks, and plugins. It allows you to define fixtures and other configuration options that are automatically discovered and applied to your entire test suite.
-* Using conftest.py allows you to centralize your fixture definitions and make them available to all test modules in your project. It provides a convenient way to share fixtures and other configuration options across your entire test suite.
+#### How to use common Fixtures in Multiple Modules
 
-#### Here's how you can use conftest.py to define and share fixtures across multiple test modules:
+`conftest.py` is a special filename in Pytest that serves as a container for fixtures, hooks, and plugins. It allows you to define fixtures and other configuration options that are automatically discovered and applied to your entire test suite.
 
-1. Create conftest.py: Create a Python file named conftest.py in your test directory or package.
+Using conftest.py allows you to centralize your fixture definitions and make them available to all test modules in your project. It provides a convenient way to share fixtures and other configuration options across your entire test suite.
+
+Here's how you can use conftest.py to define and share fixtures across multiple test modules:
+
+1. **Create conftest.py**: Create a Python file named conftest.py in your test directory or package.
 ```python
 # conftest.py
 
@@ -163,7 +166,7 @@ def setup():
     print("Common teardown code")
 ```
 
-2. Use fixtures in test modules: You can now use the `setup` fixture in your test modules without importing it explicitly.
+2. **Use fixtures in test modules**: You can now use the `setup` fixture in your test modules without importing it explicitly.
 ```python
 # test_module1.py
 
@@ -177,13 +180,13 @@ def test_case2(setup):
     print("Test case 2")
 ```
 
-#### in Pytest, there are several important points to keep in mind:
-1. ***Scope of fixtures***: Fixtures defined in conftest.py have module-level scope by default. This means that they are available to all test modules in the same directory or subdirectories. You can specify different fixture scopes using the scope parameter of @pytest.fixture decorator if needed.
-2. ***Fixture discovery***: Pytest automatically discovers fixtures defined in conftest.py and makes them available to test modules without the need for explicit imports. However, it's essential to ensure that conftest.py is located in a directory that is importable by the test modules.
-3. ***Fixture naming***: Avoid naming conflicts between fixtures defined in conftest.py and fixtures defined in test modules. Pytest follows a specific order of resolution when resolving fixtures, and fixtures defined in test modules take precedence over those defined in conftest.py.
-4. ***Modularity***: Keep conftest.py focused on defining fixtures and other configuration options. Avoid adding test code or other non-configuration-related logic to conftest.py
-5. ***Scoping considerations***: Understand the implications of fixture scoping in conftest.py. Module-level fixtures are re-initialized for each test module, while session-level fixtures are initialized once for the entire test session. Choose the appropriate scope based on the requirements of your tests.
+In Pytest, there are several important points to keep in mind:
 
+1. **Scope of fixtures**: Fixtures defined in conftest.py have module-level scope by default. This means that they are available to all test modules in the same directory or subdirectories. You can specify different fixture scopes using the scope parameter of @pytest.fixture decorator if needed.
+2. **Fixture discovery**: Pytest automatically discovers fixtures defined in conftest.py and makes them available to test modules without the need for explicit imports. However, it's essential to ensure that conftest.py is located in a directory that is importable by the test modules.
+3. **Fixture naming**: Avoid naming conflicts between fixtures defined in conftest.py and fixtures defined in test modules. Pytest follows a specific order of resolution when resolving fixtures, and fixtures defined in test modules take precedence over those defined in conftest.py.
+4. **Modularity**: Keep conftest.py focused on defining fixtures and other configuration options. Avoid adding test code or other non-configuration-related logic to conftest.py
+5. **Scoping considerations**: Understand the implications of fixture scoping in conftest.py. Module-level fixtures are re-initialized for each test module, while session-level fixtures are initialized once for the entire test session. Choose the appropriate scope based on the requirements of your tests.
 
 ---
 
