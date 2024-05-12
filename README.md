@@ -11,7 +11,7 @@
 - [Ordering Tests](#ordering-tests)
 - [Test Dependency](#test-dependency)
 - [Parallel Execution](#Parallel-Execution)
-
+- [Parameterization](#parameterization)
 
 # Introduction to PyTest
 
@@ -473,7 +473,21 @@ pytest -n=3 -v -s modules/test_parallel.py
 
 ---
 
-### ->Parameterization
+## Parameterization
+
+Parameterization is a way to run a test case multiple times with different input values. It increases the coverage of the test by running the test with different inputs and also helps to reduce the code.
+
+In pytest, we use the `@pytest.mark.parametrize()` decorator for parameterization. The parameters are added in the decorator as shown below:
+
+```python
+@pytest.mark.parametrize('num1,num2', [(2,1), (2,2), (2,3), (2,4)])
+def test_calculation(self, num1, num2):
+    assert num2 % num1 == 0
+```
+
+In the above code, `num1` and `num2` are the parameters and `[(2,1), (2,2), (2,3), (2,4)]` are the values passed to these parameters. The test method `test_calculation` will run four times with different sets of `num1` and `num2`.
+
+---
 
 ### ->Command Line Arguments
 
