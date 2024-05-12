@@ -556,8 +556,25 @@ In the above code, `num1` and `num2` are the parameters and `[(2,1), (2,2), (2,3
 ---
 
 
+## Generating HTML Reports with Pytest
 
+Pytest allows you to generate detailed HTML reports for your test runs. These reports can provide valuable insights into the test results and can be shared with your team. Here's how you can generate HTML reports with Pytest:
 
-### ->pyTest HTML Report generation
+#### Step 1: Install the pytest-html package
 
-## ->Page Object Model Pattern – Page Factory
+The `pytest-html` package is a plugin for pytest that generates HTML reports. You can install it using pip:
+
+```bash
+pip install pytest-html
+```
+
+#### Step 2: Run Pytest with the --html option
+
+You can generate an HTML report by running pytest with the `--html` option followed by the output file name:
+
+```bash
+pytest -v -s --html=path/to/filename.html path/to/test_name.py
+```
+
+The HTML report will be saved to the file `path/to/filename.html`.
+
