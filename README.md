@@ -3,8 +3,8 @@
 - [Introduction to PyTest](#introduction-to-pytest)
 - [PyTest Installation](#pytest-installation)
 - [PyTest Naming Conventions](#pytest-naming-conventions)
+- [Assert in Pytest](#assert-in-pytest)
 - [PyTest Fixtures](#pytest-fixtures)
-- [Using Common Fixtures in Multiple Modules](#How-to-use-common-Fixtures-in-Multiple-Modules)
 - [Running Pytest Modules](#running-pytest-modules)
 - [Grouping Tests](#grouping-tests)
 - [Skipping Tests](#skipping-tests)
@@ -66,6 +66,33 @@ class TestClass:
 
 ---
 
+## Assert in Pytest
+
+The `assert` statement is used in pytest to verify that a certain condition is met. If the condition is `True`, the test passes. If the condition is `False`, pytest raises an `AssertionError` exception and the test fails.
+
+#### Basic Usage
+
+Here is a simple example of using `assert` in a test:
+
+```python
+def test_addition():
+    assert 1 + 1 == 2
+```
+
+In this test, `assert` checks whether `1 + 1` equals `2`. If it does, the test passes. If it doesn't, the test fails.
+
+#### Asserting with a Message
+
+You can include an optional error message with `assert`:
+
+```python
+def test_addition():
+    assert 1 + 1 == 3, "Expected 1 + 1 to equal 2"
+```
+
+If the test fails, pytest displays the error message.
+
+---
 
 ## PyTest Fixtures
 
