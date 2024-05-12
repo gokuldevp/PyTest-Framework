@@ -435,7 +435,7 @@ pip install pytest-xdist
 To execute tests in parallel, use the -n option followed by the number of workers (CPU cores) you want to allocate for test execution. For example, to allocate 3 workers, you can run the following command:
 
 ```cmd
-pytest -n=3 -v -s modules\test_parallel.py
+pytest -n=3 -v -s modules/test_parallel.py
 ```
 
 #### Notes:
