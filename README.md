@@ -201,7 +201,7 @@ pytest -v -s path/to/module.py
 For example:
 
 ```cmd
-pytest -v -s modules\test_login.py
+pytest -v -s modules/test_login.py
 ```
 
 #### Running All the Modules in a Directory or Package
@@ -419,23 +419,30 @@ class TestClass:
 ---
 
 ## Parallel Execution
-* Pytest allows you to execute tests in parallel using the pytest-xdist plugin. Parallel execution can significantly reduce the overall test execution time, especially when running a large number of tests.
+
+Pytest allows you to execute tests in parallel using the pytest-xdist plugin. Parallel execution can significantly reduce the overall test execution time, especially when running a large number of tests.
 
 #### Installing the pytest-xdist Plugin
-* Before using parallel execution, you need to install the pytest-xdist plugin. You can install it using pip:
+
+Before using parallel execution, you need to install the pytest-xdist plugin. You can install it using pip:
+
 ```cmd
 pip install pytest-xdist
 ```
+
 #### Running Tests in Parallel
-* To execute tests in parallel, use the -n option followed by the number of workers (CPU cores) you want to allocate for test execution. For example, to allocate 3 workers, you can run the following command
+
+To execute tests in parallel, use the -n option followed by the number of workers (CPU cores) you want to allocate for test execution. For example, to allocate 3 workers, you can run the following command:
+
 ```cmd
 pytest -n=3 -v -s modules\test_parallel.py
 ```
 
 #### Notes:
-* **Number of Workers**: Specify the number of workers using the -n option. The number of workers should be based on the available CPU cores and the nature of the tests. Allocating too many workers can decrease performance.
-* **Optimal Worker Count** : Typically, allocating 3-5 workers is recommended. However, you may need to adjust the number of workers based on the complexity of your test suite and available system resources.
-* **Test Method Allocation** : The -n option allocates workers to run tests in parallel. Each worker executes a subset of tests simultaneously. Ensure that your test methods are designed to run independently and do not have dependencies that could cause conflicts in parallel execution.
+
+- **Number of Workers**: Specify the number of workers using the -n option. The number of workers should be based on the available CPU cores and the nature of the tests. Allocating too many workers can decrease performance.
+- **Optimal Worker Count**: Typically, allocating 3-5 workers is recommended. However, you may need to adjust the number of workers based on the complexity of your test suite and available system resources.
+- **Test Method Allocation**: The -n option allocates workers to run tests in parallel. Each worker executes a subset of tests simultaneously. Ensure that your test methods are designed to run independently and do not have dependencies that could cause conflicts in parallel execution.
 
 ---
 
