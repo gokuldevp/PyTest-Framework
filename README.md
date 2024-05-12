@@ -6,10 +6,6 @@
 - [PyTest Fixtures](#pytest-fixtures)
 - [Using Common Fixtures in Multiple Modules](#How-to-use-common-Fixtures-in-Multiple-Modules)
 - [Running Pytest Modules](#running-pytest-modules)
-  - [Running a Single Module](#running-a-single-module)
-  - [Running All the Modules in a Directory or Package](#running-all-the-modules-in-a-directory-or-package)
-  - [Running a Specific Test Method](#running-a-specific-test-method)
-  - [Pytest Command-Line Options](#pytest-command-line-options)
 - [Grouping Tests](#grouping-tests)
 - [Skipping Tests](#skipping-tests)
 - [Ordering Tests](#ordering-tests)
@@ -191,35 +187,56 @@ In Pytest, there are several important points to keep in mind:
 ---
 
 ## Running Pytest Modules
-* Open your command line interface, and follow the below steps
+
+Open your command line interface, and follow the below steps:
+
 #### Running a Single Module
+
+To run a single module, use the following command:
+
 ```cmd
 pytest -v -s path/to/module.py
 ```
-* Example:
+
+For example:
+
 ```cmd
 pytest -v -s modules\test_login.py
 ```
+
 #### Running All the Modules in a Directory or Package
+
+To run all the modules in a directory or package, use the following command:
+
 ```cmd
 pytest -v -s path/to/directory_or_package
 ```
-* Example:
+
+For example:
+
 ```cmd
 pytest -v -s modules
 ```
+
 #### Running a Specific Test Method
+
+To run a specific test method, use the following command:
+
 ```cmd
 pytest -v -s path/to/module.py::TestClass::test_method_name
 ```
-* Example:
+
+For example:
+
 ```cmd
 pytest -v -s modules/test_login.py::TestLogin::test_LoginByFacebook
 ```
-#### Pytest command-line options
-1. -v (verbose) :- The -v option stands for "verbose" and is used to increase the verbosity level of the test execution output. When specified, Pytest provides more detailed information about each test case, including the test names, outcomes, and any failure messages. This option is helpful for debugging and understanding the test execution flow.
-2. -s (show output) :- The -s option stands for "show output" and is used to display the output produced by print statements in the test code. By default, Pytest captures the standard output (stdout) during test execution and only displays it if a test fails. However, using -s ensures that the output is shown regardless of the test outcome.
 
+#### Pytest Command-Line Options
+
+1. **-v (verbose)**: The -v option stands for "verbose" and is used to increase the verbosity level of the test execution output. When specified, Pytest provides more detailed information about each test case, including the test names, outcomes, and any failure messages. This option is helpful for debugging and understanding the test execution flow.
+
+2. **-s (show output)**: The -s option stands for "show output" and is used to display the output produced by print statements in the test code. By default, Pytest captures the standard output (stdout) during test execution and only displays it if a test fails. However, using -s ensures that the output is shown regardless of the test outcome.
 
 ---
 
