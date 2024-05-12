@@ -211,24 +211,7 @@ In Pytest, there are several important points to keep in mind:
 4. **Modularity**: Keep conftest.py focused on defining fixtures and other configuration options. Avoid adding test code or other non-configuration-related logic to conftest.py
 5. **Scoping considerations**: Understand the implications of fixture scoping in conftest.py. Module-level fixtures are re-initialized for each test module, while session-level fixtures are initialized once for the entire test session. Choose the appropriate scope based on the requirements of your tests.
 
-## Return A value from Fixture
-Sure, here's the polished version of the documentation:
-
-# Key Concepts in Pytest
-
-When using Pytest, there are several important concepts to keep in mind:
-
-1. **Scope of Fixtures**: By default, fixtures defined in `conftest.py` have a module-level scope. This means they are available to all test modules in the same directory or any subdirectories. If needed, you can specify different fixture scopes using the `scope` parameter of the `@pytest.fixture` decorator.
-
-2. **Fixture Discovery**: Pytest automatically discovers fixtures defined in `conftest.py` and makes them available to test modules without the need for explicit imports. However, it's essential to ensure that `conftest.py` is located in a directory that is importable by the test modules.
-
-3. **Fixture Naming**: Avoid naming conflicts between fixtures defined in `conftest.py` and those defined in test modules. Pytest follows a specific order of resolution when resolving fixtures, and fixtures defined in test modules take precedence over those defined in `conftest.py`.
-
-4. **Modularity**: Keep `conftest.py` focused on defining fixtures and other configuration options. Avoid adding test code or other non-configuration-related logic to `conftest.py`.
-
-5. **Scoping Considerations**: Understand the implications of fixture scoping in `conftest.py`. Module-level fixtures are re-initialized for each test module, while session-level fixtures are initialized once for the entire test session. Choose the appropriate scope based on the requirements of your tests.
-
-## Returning a Value from a Fixture
+#### Returning a Value from a Fixture
 
 Returning a value from a fixture in Pytest can be useful when you want to pass data or resources from the fixture to the test function. Here's an example of how you can return a value from a fixture:
 
