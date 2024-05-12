@@ -1,0 +1,122 @@
+## Introduction to PyTest
+
+Pytest is a Python testing framework that originated from the PyPy project. It can be used to write various types of software tests, including unit tests, integration tests, end-to-end tests, and functional tests.
+
+## PyTest Installation
+
+To install Pytest, follow these simple steps:
+
+1. Open your command line interface: Launch your preferred command line interface, such as Terminal (for macOS/Linux) or Command Prompt (for Windows).
+2. Install Pytest using pip: Run the following command to install Pytest using pip, Python's package manager:
+
+```bash
+pip install pytest
+```
+
+3. Verify the installation: After installing Pytest, you can verify the installation by running the following command:
+
+```bash
+pytest --version
+```
+
+This command will display the version of Pytest installed on your system. If Pytest is properly installed, you should see the version number displayed in the output.
+
+## PyTest Naming Conventions
+
+PyTest follows specific naming conventions for test files, classes, and methods. Adhering to these conventions ensures clarity and consistency across your test suite.
+
+- **File Names**: Test files should start with `test_` or end with `_test.py`. For example, `test_example.py` or `example_test.py`.
+- **Class Names**: Test classes should start with "Test". For example, `TestClass`.
+- **Test Method Names**: Test methods should start with "test". For instance, `test_method1()`, `test_method2()`, etc. PyTest identifies methods starting with "test" as test cases.
+
+Example:
+
+```python
+class TestClass:
+    """Example test class following PyTest naming conventions."""
+
+    def test_method1(self):
+        print("This is test method 1")
+
+    def test_method2(self):
+        print("This is test method 2")
+
+    def test_method3(self):
+        print("This is test method 3")
+```
+
+## PyTest Fixtures
+
+In Pytest, a "fixture" is a function or method that sets up a test environment before a test function runs and tears it down afterward. Fixtures are used to provide a reliable and consistent environment for testing, such as initializing objects, setting up databases, or starting servers.
+
+Fixtures are defined using the `@pytest.fixture` decorator in Python. When a test function needs to use a fixture, it can request it as an argument, and Pytest will automatically invoke the fixture function and pass its return value to the test function.
+
+Example:
+
+```python
+import pytest
+
+class TestClass:
+    """
+    TestClass for demonstrating Pytest features.
+
+    Pytest allows us to use fixtures to set up and tear down test environments easily.
+    """
+
+    @pytest.fixture()  # This fixture will be executed before and after every test method.
+    def setup(self):
+        """
+        Fixture for setting up test environment.
+        
+        This method will be executed before and after every test method. 
+        Code above the 'yield' keyword is executed before the test, 
+        and code below the keyword is executed after the test.
+
+        Yields:
+            None
+        """
+        # executed before every test method.
+        print("\nLaunching browser...")
+        print("Open application...")
+
+        yield  # This statement acts as a separator; the code after it is executed after the test.
+        
+        # executed after every test method
+        print("Closing browser")
+
+    def test_Signup(self, setup):
+        """
+        Test method for Signup feature.
+
+        Args:
+            setup: Fixture to set up test environment.
+
+        Returns:
+            None
+        """
+        print("This is Signup Test")
+
+    def test_Login(self, setup):
+        """
+        Test method for Login feature.
+
+        Args:
+            setup: Fixture to set up test environment.
+
+        Returns:
+            None
+        """
+        print("This is Login Test")
+
+    def test_Search(self, setup):
+        """
+        Test method for Search feature.
+
+        Args:
+            setup: Fixture to set up test environment.
+
+        Returns:
+            None
+        """
+        print("This is Search Test")
+```
