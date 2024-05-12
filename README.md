@@ -265,6 +265,48 @@ pytest -v -s modules/test_login.py::TestLogin::test_LoginByFacebook
 
 2. **-s (show output)**: The -s option stands for "show output" and is used to display the output produced by print statements in the test code. By default, Pytest captures the standard output (stdout) during test execution and only displays it if a test fails. However, using -s ensures that the output is shown regardless of the test outcome.
 
+#### Passing Browser Name as Arguments Through Command Line
+
+To specify the browser, utilize the `pytest_addoption` function in conftest.py. This function facilitates custom command line options. Within test setup, employ the browser fixture to access the browser name provided via the command line. Here's a streamlined example:
+
+```python
+# conftest.py
+import pytest
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.edge.service import Service
+from selenium.webdriver.firefox.service import Service
+
+@pytest.fixture()
+def setup(browser):
+    if browser == "chrome":
+        serv_obj = Service(r"D:\Development\driver\Chrome\chromedriver.exe")
+        driver = webdriver.Chrome(service=serv_obj)
+    elif browser == "edge":
+        serv_obj = Service(r"D:\Development\driver\Edge\msedgedriver.exe")
+        driver =  webdriver.Edge(service=serv_obj)
+    elif browser == "firefox":
+        serv_obj = Service(r"D:\Development\driver\Firefox\geckodriver.exe")
+        driver =  webdriver.Firefox(service=serv_obj)
+    driver.maximize_window()
+    return driver
+
+def pytest_addoption(parser):
+    parser.addoption(
+        "--browser", action="store", default="chrome", help="Browser name to use for tests"
+    )
+
+@pytest.fixture
+def browser(request):
+    return request.config.getoption("--browser")
+```
+
+To run tests with a specific browser, use the --browser option followed by the browser name. For example, to run tests with Firefox, execute:
+
+```bash
+pytest --browser=firefox
+``` 
+
 ---
 
 ## Grouping Tests
