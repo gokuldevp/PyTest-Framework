@@ -221,11 +221,14 @@ pytest -v -s modules/test_login.py::TestLogin::test_LoginByFacebook
 ---
 
 ## Grouping Tests
-* In Pytest, you can use markers to group tests and apply attributes to them. Markers are used to categorize tests based on their characteristics or attributes, such as priority, type, or purpose
-##### Defining Markers
-* You can define markers in your pytest.ini file to create customized markers.
-* For example:
-```
+
+In Pytest, you can use markers to group tests and apply attributes to them. Markers are used to categorize tests based on their characteristics or attributes, such as priority, type, or purpose.
+
+#### Defining Markers
+
+You can define markers in your pytest.ini file to create customized markers. For example:
+
+```ini
 # pytest.ini
 
 [pytest]
@@ -233,8 +236,11 @@ markers =
     sanity: mark test as a sanity test
     regression: mark test as a regression test
 ```
-##### Applying Markers to Test Classes
-*  You can apply markers to test classes using the @pytest.mark decorator:, in this example, the TestClass class is marked as both "sanity" and "regression" tests.
+
+#### Applying Markers to Test Classes
+
+You can apply markers to test classes using the `@pytest.mark` decorator. In this example, the `TestClass` class is marked as both "sanity" and "regression" tests.
+
 ```python
 import pytest
 
@@ -245,29 +251,29 @@ class TestClass:
     def test_SignupByEmail(self):
         print("This is Signup by Email...")
         print("part of sanity and regression")
-        assert True == True
+        assert True
 
     @pytest.mark.sanity
     def test_SignupByFacebook(self):
         print("This is Signup by Facebook...")
         print("part of sanity")
-        assert True == True
+        assert True
 
     @pytest.mark.sanity
     def test_SignupByTwitter(self):
         print("This is Signup by Twitter...")
         print("part of sanity")
-        assert True == True
+        assert True
 
     @pytest.mark.sanity
     @pytest.mark.regression
     def test_LoginByEmail(self):
         print("This is login by Email...")
         print("part of sanity and regression")
-        assert True == True
+        assert True
 ```
 
-##### Running Tests Based on Markers
+#### Running Tests Based on Markers
 * You can execute tests based on their markers using the -m option followed by the marker name(s) when running Pytest from the command line.
 ```cmd
 pytest -v -s -m marker_name path/to/test_file.py
