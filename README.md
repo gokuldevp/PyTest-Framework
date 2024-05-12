@@ -273,12 +273,17 @@ class TestClass:
         assert True
 ```
 
+
 #### Running Tests Based on Markers
-* You can execute tests based on their markers using the -m option followed by the marker name(s) when running Pytest from the command line.
+
+You can execute tests based on their markers using the `-m` option followed by the marker name(s) when running Pytest from the command line.
+
 ```cmd
 pytest -v -s -m marker_name path/to/test_file.py
 ```
+
 For example:
+
 ```cmd
 # To execute tests marked as both "sanity" and "regression":
 pytest -v -s -m "sanity and regression" modules/test_grouping.py
@@ -289,6 +294,7 @@ pytest -v -s -m "regression" modules/test_grouping.py
 # To execute tests not marked as "regression":
 pytest -v -s -m "not regression" modules/test_grouping.py
 ```
+
 ---
 
 ## Skipping Tests
