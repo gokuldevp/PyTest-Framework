@@ -305,7 +305,7 @@ def browser(request):
 To run tests with a specific browser, use the --browser option followed by the browser name. For example, to run tests with Firefox, execute:
 
 ```bash
-pytest --browser=firefox
+pytest -v -s path/to/module.py --browser=firefox
 ``` 
 
 ---
