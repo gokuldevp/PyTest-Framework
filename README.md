@@ -225,7 +225,7 @@ pytest -v -s modules/test_login.py::TestLogin::test_LoginByFacebook
 ##### Defining Markers
 * You can define markers in your pytest.ini file to create customized markers.
 * For example:
-```ini
+```
 # pytest.ini
 
 [pytest]
