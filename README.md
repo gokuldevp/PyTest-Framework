@@ -28,12 +28,6 @@ To install Pytest, follow these simple steps:
     pip install pytest
     ```
 
-3. **Verify the installation**: After installing Pytest, you can verify the installation by running the following command:
-    ```
-    pytest --version
-    ```
-    This command will display the version of Pytest installed on your system. If Pytest is properly installed, you should see the version number displayed in the output.
-
 ## PyTest Naming Conventions
 
 PyTest follows specific naming conventions for test files, classes, and methods. Adhering to these conventions ensures clarity and consistency across your test suite.
