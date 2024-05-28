@@ -177,6 +177,8 @@ Using conftest.py allows you to centralize your fixture definitions and make the
 Here's how you can use conftest.py to define and share fixtures across multiple test modules:
 
 1. **Create conftest.py**: Create a Python file named conftest.py in your test directory or package.
+
+
 ```python
 # conftest.py
 
