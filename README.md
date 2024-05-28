@@ -408,9 +408,6 @@ pytest -v -s -m "regression" modules/test_grouping.py
 pytest -v -s -m "not regression" modules/test_grouping.py
 ```
 
----
-
-Sure, here's the same content converted to a Markdown document:
 
 ---
 
