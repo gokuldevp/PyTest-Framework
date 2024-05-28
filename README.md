@@ -192,6 +192,8 @@ def setup():
 ```
 
 2. **Use fixtures in test modules**: You can now use the `setup` fixture in your test modules without importing it explicitly.
+
+
 ```python
 # test_module1.py
 
