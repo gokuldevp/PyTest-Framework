@@ -30,7 +30,7 @@ To install Pytest, follow these simple steps:
 
 ## PyTest Naming Conventions
 
-PyTest follows specific naming conventions for test files, classes, and methods. Adhering to these conventions ensures clarity and consistency across your test suite.
+PyTest follows specific naming conventions for test files, classes, and methods.
 
 1. **File Names**:
     - Test files should start with `test_` or end with `_test.py`. For example, `test_example.py` or `example_test.py`.
