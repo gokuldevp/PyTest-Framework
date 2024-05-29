@@ -36,11 +36,10 @@ PyTest follows specific naming conventions for test files, classes, and methods.
     - Test files should start with `test_` or end with `_test.py`. For example, `test_example.py` or `example_test.py`.
 
 2. **Class Names**:
-    - Test classes should start with "Test". For example, `TestClass`.
+    - Test classes should start with `Test` and follow the uppercase CamelCase convention. For example, `TestClass`.
 
 3. **Test Method Names**:
-    - Test methods should start with "test". For instance, `test_method1()`, `test_method2()`, etc.
-    - PyTest identifies methods starting with "test" as test cases.
+    - Test methods should start with `test_` and follow the lowercase snake_case convention. For instance, `test_method1()`, `test_method2()`, etc.
 
 #### Example
 
