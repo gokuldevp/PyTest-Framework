@@ -21,7 +21,7 @@ Pytest is a Python testing framework that originated from the PyPy project. It c
 
 To install Pytest, follow these simple steps:
 
-1. **Open your command line interface**: Launch your preferred command line interface, such as Terminal (for macOS/Linux) or Command Prompt (for Windows).
+1. **Open your command line interface**: Launch your command line interface, such as Terminal or Command Prompt.
 
 2. **Install Pytest using pip**: Run the following command to install Pytest using pip, Python's package manager:
     ```
