@@ -12,6 +12,7 @@
 - [Test Dependency](#test-dependency)
 - [Parallel Execution](#Parallel-Execution)
 - [Parameterization](#parameterization)
+- [Generating HTML Reports with Pytest](#Generating_HTML_Reports_with_Pytest)
 
 # Introduction to PyTest
 
