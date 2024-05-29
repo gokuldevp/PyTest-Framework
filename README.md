@@ -289,7 +289,7 @@ pytest -v -s modules/test_login.py::TestLogin::test_LoginByFacebook
 
 #### Passing Browser Name as Arguments Through Command Line
 
-To specify the browser, utilize the `pytest_addoption` function in conftest.py. This function facilitates custom command line options. Within test setup, employ the browser fixture to access the browser name provided via the command line. Here's a streamlined example:
+To specify the browser, utilize the `pytest_addoption` function in conftest.py. This function facilitates custom command line options. Within test setup, enable the browser fixture to access the browser name provided via the command line. Here's a example:
 
 
 ```python
