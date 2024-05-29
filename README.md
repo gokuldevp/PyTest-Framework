@@ -163,6 +163,29 @@ class TestClass:
         print("This is Search Test")
 ```
 
+#### Returning a Value from a Fixture
+
+Returning a value from a fixture in Pytest can be useful when you want to pass data or resources from the fixture to the test function. Here's an example of how you can return a value from a fixture:
+
+```python
+import pytest
+from selenium import webdriver
+
+@pytest.fixture
+def setup():
+    # Setup WebDriver
+    driver = webdriver.Chrome()
+    return driver 
+
+def test_example(setup):
+    # Use the WebDriver instance in the test method
+    driver = setup
+    driver.get("https://example.com")
+    assert driver.title == "Example Domain"
+```
+
+In this example, the `setup` fixture sets up a WebDriver instance, return it for use in the test function. The `setup` fixture is then used as an argument in the `test_example` function, allowing the test to use the WebDriver instance set up by the fixture.
+
 #### How to use common Fixtures in Multiple Modules
 
 `conftest.py` is a special filename in Pytest that serves as a container for fixtures, hooks, and plugins. It allows you to define fixtures and other configuration options that are automatically discovered and applied to your entire test suite.
@@ -209,29 +232,6 @@ In Pytest, there are several important points to keep in mind:
 3. **Fixture naming**: Avoid naming conflicts between fixtures defined in conftest.py and fixtures defined in test modules. Pytest follows a specific order of resolution when resolving fixtures, and fixtures defined in test modules take precedence over those defined in conftest.py.
 4. **Modularity**: Keep conftest.py focused on defining fixtures and other configuration options. Avoid adding test code or other non-configuration-related logic to conftest.py
 5. **Scoping considerations**: Understand the implications of fixture scoping in conftest.py. Module-level fixtures are re-initialized for each test module, while session-level fixtures are initialized once for the entire test session. Choose the appropriate scope based on the requirements of your tests.
-
-#### Returning a Value from a Fixture
-
-Returning a value from a fixture in Pytest can be useful when you want to pass data or resources from the fixture to the test function. Here's an example of how you can return a value from a fixture:
-
-```python
-import pytest
-from selenium import webdriver
-
-@pytest.fixture
-def setup():
-    # Setup WebDriver
-    driver = webdriver.Chrome()
-    return driver 
-
-def test_example(setup):
-    # Use the WebDriver instance in the test method
-    driver = setup
-    driver.get("https://example.com")
-    assert driver.title == "Example Domain"
-```
-
-In this example, the `setup` fixture sets up a WebDriver instance, return it for use in the test function. The `setup` fixture is then used as an argument in the `test_example` function, allowing the test to use the WebDriver instance set up by the fixture.
 
 ---
 
