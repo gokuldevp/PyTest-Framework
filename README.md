@@ -1,173 +1,174 @@
 # Pytest Documentation
 
-- [Introduction to PyTest](#introduction-to-pytest)
-- [PyTest Installation](#pytest-installation)
-- [PyTest Naming Conventions](#pytest-naming-conventions)
-- [Assert in Pytest](#assert-in-pytest)
-- [PyTest Fixtures](#pytest-fixtures)
-- [Running Pytest Modules](#running-pytest-modules)
+- [Introduction to Pytest](#introduction-to-pytest)
+- [Repository Structure](#repository-structure)
+- [Prerequisites and Installation](#prerequisites-and-installation)
+- [Pytest Naming Conventions](#pytest-naming-conventions)
+- [Assertions](#assertions)
+- [Fixtures](#fixtures)
+- [Running Tests](#running-tests)
 - [Grouping Tests](#grouping-tests)
-- [Skipping Tests](#skipping-tests)
+- [Skipping and XFailing Tests](#skipping-and-xfailing-tests)
 - [Ordering Tests](#ordering-tests)
-- [Test Dependency](#test-dependency)
-- [Parallel Execution](#Parallel-Execution)
+- [Test Dependencies](#test-dependencies)
+- [Parallel Execution](#parallel-execution)
 - [Parameterization](#parameterization)
-- [Generating HTML Reports with Pytest](#Generating-HTML-Reports-with-Pytest)
+- [Command-Line Options](#command-line-options)
+- [Generating HTML Reports](#generating-html-reports)
+- [Page Object Model](#page-object-model)
+- [Troubleshooting](#troubleshooting)
 
-# Introduction to PyTest
+# Introduction to Pytest
 
+Pytest is a Python testing framework used to write unit, integration, functional, and end-to-end tests. It is small to start with, but can be extended with fixtures, plugins, markers, and custom command-line options.
 
-Pytest is a Python testing framework that originated from the PyPy project. It can be used to write various types of software tests, including unit tests, integration tests, end-to-end tests, and functional tests.
+This repository is a Pytest learning project divided into four parts:
 
-## PyTest Installation
+- **Part_1**: Naming conventions, assertions, fixtures, and modules
+- **Part_2**: Markers, skipping, ordering, dependencies, and parallel execution
+- **Part_3**: Parameterization, command-line browser selection, and HTML reports
+- **Part_4**: Selenium tests and the Page Object Model
 
-To install Pytest, follow these simple steps:
+---
 
-1. **Open your command line interface**: Launch your command line interface, such as Terminal or Command Prompt.
+## Repository Structure
 
-2. **Install Pytest using pip**: Run the following command to install Pytest using pip, Python's package manager:
-    ```
-    pip install pytest
-    ```
+```text
+Part_1/
+  test_1.py
+  test_2.py
+  test_3.py
+  modules/
+    conftest.py
+    test_login.py
+    test_signup.py
+    test_payment.py
 
-## PyTest Naming Conventions
+Part_2/
+  pytest.ini
+  test_grouping.py
+  test_skipping.py
+  test_orderingdefault.py
+  test_orderingcustom.py
+  test_dependency.py
+  test_parallel.py
 
-PyTest follows specific naming conventions for test files, classes, and methods.
+Part_3/
+  pytest.ini
+  conftest.py
+  test_parameterization.py
+  test_parameterization2.py
+  test_commandline.py
 
-1. **File Names**:
-    - Test files should start with `test_` or end with `_test.py`. For example, `test_example.py` or `example_test.py`.
+Part_4/
+  conftest.py
+  loginpageobject.py
+  test_login.py
+```
 
-2. **Class Names**:
-    - Test classes should start with `Test` and follow the uppercase CamelCase convention. For example, `TestClass`.
+Run all example tests from the repository root:
 
-3. **Test Method Names**:
-    - Test methods should start with `test_` and follow the lowercase snake_case convention. For instance, `test_method1()`, `test_method2()`, etc.
+```bash
+pytest -v
+```
 
-#### Example
+Some Selenium examples use external websites and locally installed browsers or drivers. Review and update the URLs, credentials, and driver paths before running those tests.
 
-```python
-test_file.py
+---
 
-class TestClass:
-    """Example test class following PyTest naming conventions."""
+## Prerequisites and Installation
 
-    def test_method1(self):
-        print("This is test method 1")
+Install Python 3.9 or newer and pip. It is recommended to use a virtual environment.
 
-    def test_method2(self):
-        print("This is test method 2")
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Linux/macOS
+# .venv\Scripts\activate         # Windows
 
-    def test_method3(self):
-        print("This is test method 3")
+python -m pip install --upgrade pip
+python -m pip install pytest selenium pytest-html pytest-xdist pytest-dependency pytest-order
+```
+
+Use `pytest-order` for the `@pytest.mark.run(order=...)` examples. For browser automation, install a compatible browser and Selenium Manager-supported driver setup, or provide a driver explicitly.
+
+The repository does not currently include a `requirements.txt`. For a repeatable setup, add the project dependencies to one:
+
+```text
+pytest
+selenium
+pytest-html
+pytest-xdist
+pytest-dependency
+pytest-order
 ```
 
 ---
 
-## Assert in Pytest
+## Pytest Naming Conventions
 
-The `assert` statement is used in pytest to verify that a certain condition is met. If the condition is `True`, the test passes. If the condition is `False`, pytest raises an `AssertionError` exception and the test fails.
+- Test files: start with `test_` or end with `_test.py`, such as `test_example.py` or `example_test.py`
+- Test classes: start with `Test`, such as `TestLogin`
+- Test methods: start with `test_`, such as `test_login`
 
-#### Basic Usage
+Pytest class names and test methods are case-sensitive.
 
-Here is a simple example of using `assert` in a test:
+```python
+# test_example.py
+
+class TestExample:
+    def test_method(self):
+        print("This is a test method")
+```
+
+---
+
+## Assertions
+
+The Python `assert` statement is used to verify a condition. If the condition is true, the test passes. If it is false, Pytest raises an `AssertionError` and reports the test as failed.
 
 ```python
 def test_addition():
     assert 1 + 1 == 2
 ```
 
-In this test, `assert` checks whether `1 + 1` equals `2`. If it does, the test passes. If it doesn't, the test fails.
-
-#### Asserting with a Message
-
-You can include an optional error message with `assert`:
+An optional message can help explain a failure:
 
 ```python
 def test_addition():
-    assert 1 + 1 == 3, "Expected 1 + 1 to equal 2"
+    assert 1 + 1 == 2, "The addition result is incorrect"
 ```
 
-If the test fails, pytest displays the error message.
+For complex Selenium checks, use explicit assertions rather than only printing values:
+
+```python
+assert "Dashboard" in driver.title
+```
 
 ---
 
-## PyTest Fixtures
+## Fixtures
 
-In Pytest, a "fixture" is a function or method that sets up a test environment before a test function runs and tears it down afterward. Fixtures are used to provide a reliable and consistent environment for testing, such as initializing objects, setting up databases, or starting servers.
-
-Fixtures are defined using the @pytest.fixture decorator in Python. When a test function needs to use a fixture, it can request it as an argument, and Pytest will automatically invoke the fixture function and pass its return value to the test function.
+A fixture prepares resources for a test and can release them after the test completes. Fixtures are defined with `@pytest.fixture`.
 
 ```python
 import pytest
 
-class TestClass:
-    """
-    TestClass for demonstrating Pytest features.
+@pytest.fixture
+def setup():
+    print("Launch browser")
+    print("Open application")
 
-    Pytest allows us to use fixtures to set up and tear down test environments easily.
-    """
+    yield
 
-    @pytest.fixture()  # This fixture will be executed before and after every test method.
-    def setup(self):
-        """
-        Fixture for setting up test environment.
-        
-        This method will be executed before and after every test method. 
-        Code above the 'yield' keyword is executed before the test, 
-        and code below the keyword is executed after the test.
+    print("Close browser")
 
-        Yields:
-            None
-        """
-        # executed before every test method.
-        print("\nLaunching browser...")
-        print("Open application...")
-
-        yield  # This statement acts as a separator; the code after it is executed after the test.
-        
-        # executed after every test method
-        print("Closing browser")
-
-    def test_Signup(self, setup):
-        """
-        Test method for Signup feature.
-
-        Args:
-            setup: Fixture to set up test environment.
-
-        Returns:
-            None
-        """
-        print("This is Signup Test")
-
-    def test_Login(self, setup):
-        """
-        Test method for Login feature.
-
-        Args:
-            setup: Fixture to set up test environment.
-
-        Returns:
-            None
-        """
-        print("This is Login Test")
-
-    def test_Search(self, setup):
-        """
-        Test method for Search feature.
-
-        Args:
-            setup: Fixture to set up test environment.
-
-        Returns:
-            None
-        """
-        print("This is Search Test")
+def test_signup(setup):
+    print("This is the signup test")
 ```
 
-#### Returning a Value from a Fixture
+Code before `yield` runs before the test. Code after `yield` runs during teardown, even if the test fails.
 
-Returning a value from a fixture in Pytest can be useful when you want to pass data or resources from the fixture to the test function. Here's an example of how you can return a value from a fixture:
+### Returning a Value
 
 ```python
 import pytest
@@ -175,275 +176,168 @@ from selenium import webdriver
 
 @pytest.fixture
 def setup():
-    # Setup WebDriver
     driver = webdriver.Chrome()
-    return driver 
+    yield driver
+    driver.quit()
 
 def test_example(setup):
-    # Use the WebDriver instance in the test method
-    driver = setup
-    driver.get("https://example.com")
-    assert driver.title == "Example Domain"
+    setup.get("https://example.com")
+    assert "Example Domain" in setup.title
 ```
 
-In this example, the `setup` fixture sets up a WebDriver instance, return it for use in the test function. The `setup` fixture is then used as an argument in the `test_example` function, allowing the test to use the WebDriver instance set up by the fixture.
+### Sharing Fixtures with `conftest.py`
 
-#### How to use common Fixtures in Multiple Modules
-
-`conftest.py` is a special filename in Pytest that serves as a container for fixtures, hooks, and plugins. It allows you to define fixtures and other configuration options that are automatically discovered and applied to your entire test suite.
-
-Using conftest.py allows you to centralize your fixture definitions and make them available to all test modules in your project. It provides a convenient way to share fixtures and other configuration options across your entire test suite.
-
-Here's how you can use conftest.py to define and share fixtures across multiple test modules:
-
-1. **Create conftest.py**: Create a Python file named conftest.py in your test directory or package.
-
+Fixtures in `conftest.py` are automatically available to tests in its directory and subdirectories. No import is required.
 
 ```python
 # conftest.py
-
 import pytest
 
 @pytest.fixture
 def setup():
-    print("Common setup code")
+    print("Common setup")
     yield
-    print("Common teardown code")
+    print("Common teardown")
 ```
 
-2. **Use fixtures in test modules**: You can now use the `setup` fixture in your test modules without importing it explicitly.
-
+The same fixture can then be used by any test module:
 
 ```python
-# test_module1.py
+# test_module.py
 
-def test_case1(setup):
-    print("Test case 1")
+def test_case(setup):
+    print("Test case")
 ```
+
+### Fixture Scopes
+
+The default fixture scope is `function`. Other scopes are available when reuse is safe:
+
 ```python
-# test_module2.py
+@pytest.fixture(scope="class")
+def class_resource():
+    yield
 
-def test_case2(setup):
-    print("Test case 2")
+@pytest.fixture(scope="module")
+def module_resource():
+    yield
+
+@pytest.fixture(scope="session")
+def session_resource():
+    yield
 ```
 
-In Pytest, there are several important points to keep in mind:
-
-1. **Scope of fixtures**: Fixtures defined in conftest.py have module-level scope by default. This means that they are available to all test modules in the same directory or subdirectories. You can specify different fixture scopes using the scope parameter of @pytest.fixture decorator if needed.
-2. **Fixture discovery**: Pytest automatically discovers fixtures defined in conftest.py and makes them available to test modules without the need for explicit imports. However, it's essential to ensure that conftest.py is located in a directory that is importable by the test modules.
-3. **Fixture naming**: Avoid naming conflicts between fixtures defined in conftest.py and fixtures defined in test modules. Pytest follows a specific order of resolution when resolving fixtures, and fixtures defined in test modules take precedence over those defined in conftest.py.
-4. **Modularity**: Keep conftest.py focused on defining fixtures and other configuration options. Avoid adding test code or other non-configuration-related logic to conftest.py
-5. **Scoping considerations**: Understand the implications of fixture scoping in conftest.py. Module-level fixtures are re-initialized for each test module, while session-level fixtures are initialized once for the entire test session. Choose the appropriate scope based on the requirements of your tests.
+Use a broader scope only when the resource can safely be shared. Browser fixtures that maintain per-test state should normally remain function-scoped.
 
 ---
 
-## Running Pytest Modules
+## Running Tests
 
-Open your command line interface, and follow the below steps:
-
-#### Running a Single Module
-
-To run a single module, use the following command:
-
-```cmd
-pytest -v -s path/to/module.py
-```
-
-For example:
-
-```cmd
-pytest -v -s modules/test_login.py
-```
-
-#### Running All the Modules in a Directory or Package
-
-To run all the modules in a directory or package, use the following command:
-
-```cmd
-pytest -v -s path/to/directory_or_package
-```
-
-For example:
-
-```cmd
-pytest -v -s modules
-```
-
-#### Running a Specific Test Method
-
-To run a specific test method, use the following command:
-
-```cmd
-pytest -v -s path/to/module.py::TestClass::test_method_name
-```
-
-For example:
-
-```cmd
-pytest -v -s modules/test_login.py::TestLogin::test_LoginByFacebook
-```
-
-#### Pytest Command-Line Options
-
-1. **-v (verbose)**: The -v option stands for "verbose" and is used to increase the verbosity level of the test execution output. When specified, Pytest provides more detailed information about each test case, including the test names, outcomes, and any failure messages. This option is helpful for debugging and understanding the test execution flow.
-
-2. **-s (show output)**: The -s option stands for "show output" and is used to display the output produced by print statements in the test code. By default, Pytest captures the standard output (stdout) during test execution and only displays it if a test fails. However, using -s ensures that the output is shown regardless of the test outcome.
-
-#### Passing Browser Name as Arguments Through Command Line
-
-To specify the browser, utilize the `pytest_addoption` function in conftest.py. This function facilitates custom command line options. Within test setup, enable the browser fixture to access the browser name provided via the command line. Here's a example:
-
-
-```python
-# conftest.py
-import pytest
-from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
-from selenium.webdriver.edge.service import Service
-from selenium.webdriver.firefox.service import Service
-
-@pytest.fixture()
-def setup(browser):
-    if browser == "chrome":
-        serv_obj = Service(r"D:\Development\driver\Chrome\chromedriver.exe")
-        driver = webdriver.Chrome(service=serv_obj)
-    elif browser == "edge":
-        serv_obj = Service(r"D:\Development\driver\Edge\msedgedriver.exe")
-        driver =  webdriver.Edge(service=serv_obj)
-    elif browser == "firefox":
-        serv_obj = Service(r"D:\Development\driver\Firefox\geckodriver.exe")
-        driver =  webdriver.Firefox(service=serv_obj)
-    driver.maximize_window()
-    return driver
-
-def pytest_addoption(parser):
-    parser.addoption(
-        "--browser", action="store", default="chrome", help="Browser name to use for tests"
-    )
-
-@pytest.fixture
-def browser(request):
-    return request.config.getoption("--browser")
-```
-
-To run tests with a specific browser, use the --browser option followed by the browser name. For example, to run tests with Firefox, execute:
+Run a specific module:
 
 ```bash
-pytest -v -s path/to/module.py --browser=firefox
-``` 
+pytest -v -s Part_1/modules/test_login.py
+```
+
+Run all test modules in a directory:
+
+```bash
+pytest -v -s Part_2
+```
+
+Run a specific test method:
+
+```bash
+pytest -v -s Part_1/modules/test_login.py::TestLogin::test_LoginByFacebook
+```
+
+Useful built-in options:
+
+```bash
+pytest -v                  # Verbose test names
+pytest -q                  # Quiet summary
+pytest -s                  # Do not capture print output
+pytest -x                  # Stop after the first failure
+pytest --maxfail=3         # Stop after three failures
+pytest --collect-only      # List tests without running them
+pytest -k "login or signup" # Run tests matching an expression
+```
+
+`-v` increases output detail and `-s` disables output capture.
 
 ---
 
 ## Grouping Tests
 
-In Pytest, you can use markers to group tests and apply attributes to them. Markers are used to categorize tests based on their characteristics or attributes, such as priority, type, or purpose.
-
-#### Defining Markers
-
-You can define markers in your pytest.ini file to create customized markers. For example:
+Markers categorize tests and can select subsets of the suite. Register custom markers in `pytest.ini` to avoid warnings:
 
 ```ini
-# pytest.ini
-
 [pytest]
 markers =
-    sanity: mark test as a sanity test
-    regression: mark test as a regression test
+    sanity: marks sanity tests
+    regression: marks regression tests
 ```
 
-#### Applying Markers to Test Classes
-
-You can apply markers to test classes using the `@pytest.mark` decorator. In this example, the `TestClass` class is marked as both "sanity" and "regression" tests.
+Apply one or more markers to a test:
 
 ```python
 import pytest
 
-class TestClass:
-
-    @pytest.mark.sanity
-    @pytest.mark.regression
-    def test_SignupByEmail(self):
-        print("This is Signup by Email...")
-        print("part of sanity and regression")
-        assert True
-
-    @pytest.mark.sanity
-    def test_SignupByFacebook(self):
-        print("This is Signup by Facebook...")
-        print("part of sanity")
-        assert True
-
-    @pytest.mark.sanity
-    def test_SignupByTwitter(self):
-        print("This is Signup by Twitter...")
-        print("part of sanity")
-        assert True
-
-    @pytest.mark.sanity
-    @pytest.mark.regression
-    def test_LoginByEmail(self):
-        print("This is login by Email...")
-        print("part of sanity and regression")
-        assert True
+@pytest.mark.sanity
+@pytest.mark.regression
+def test_signup():
+    assert True
 ```
 
+Run tests by marker expression:
 
-#### Running Tests Based on Markers
-
-You can execute tests based on their markers using the `-m` option followed by the marker name(s) when running Pytest from the command line.
-
-```cmd
-pytest -v -s -m marker_name path/to/test_file.py
+```bash
+pytest -m sanity
+pytest -m "sanity and regression"
+pytest -m "regression and not sanity"
+pytest -m "not regression"
 ```
-
-For example:
-
-```cmd
-# To execute tests marked as both "sanity" and "regression":
-pytest -v -s -m "sanity and regression" modules/test_grouping.py
-
-# To execute tests marked as "regression" only:
-pytest -v -s -m "regression" modules/test_grouping.py
-
-# To execute tests not marked as "regression":
-pytest -v -s -m "not regression" modules/test_grouping.py
-```
-
 
 ---
 
-## Skipping Tests
+## Skipping and XFailing Tests
 
-In Pytest, you can skip tests selectively using markers. Skipping tests is useful when certain conditions are not met, or when a particular test is not applicable under certain circumstances. We can skip individual tests or test classes using the `@pytest.mark.skip` decorator. In this example, the TestExample class and the test_example2() method are marked to be skipped with reasons provided:
+Skip a test when it cannot or should not run:
 
 ```python
 import pytest
 
-@pytest.mark.skip(reason="Test class is not implemented yet")
-class TestExample:
-    def test_example1(self):
-        pass
-
-    @pytest.mark.skip(reason="Test is not implemented yet")
-    def test_example2(self):
-        pass
+@pytest.mark.skip(reason="Feature is not implemented")
+def test_feature():
+    pass
 ```
+
+Skip a test conditionally:
+
+```python
+@pytest.mark.skipif(platform.system() == "Windows",
+                    reason="Not supported on Windows")
+def test_linux_feature():
+    pass
+```
+
+Use `xfail` for a known failing test whose failure is expected:
+
+```python
+@pytest.mark.xfail(reason="Known issue: #123")
+def test_known_bug():
+    assert False
+```
+
+Avoid using skips or dependencies to replace valid independent test setup.
 
 ---
 
 ## Ordering Tests
 
-By default, the tests will be executed in the order they are defined in the class/module. However, in some cases, we may need to specify a particular order for your tests to run, especially when one test depends on the outcome of another.
+Pytest normally collects and executes tests in their defined order, but test suites should not rely on one test passing data or state to another.
 
-Pytest provides the `@pytest.mark.run(order=...)` marker to specify the order of test execution directly in your test functions. This marker allows you to explicitly define the order in which tests should be run.
-
-To execute tests in a specific order, you need to use a plugin such as pytest-ordering. First, install the plugin using pip:
-
-```cmd
-pip install pytest-ordering
-```
-
-In this example, the tests are marked with the `@pytest.mark.run` marker, and the order parameter is used to specify their execution order:
+The examples in `Part_2` use plugins or custom markers:
 
 ```python
 import pytest
@@ -455,124 +349,235 @@ def test_first():
 @pytest.mark.run(order=2)
 def test_second():
     pass
-
-@pytest.mark.run(order=3)
-def test_third():
-    pass
 ```
+
+With `pytest-order` installed, run:
+
+```bash
+pytest -v -s Part_2/test_orderingdefault.py
+```
+
+Custom marker names such as `first`, `second`, and `third` must be registered in `pytest.ini`.
+
+Ordering is not a substitute for fixtures. If tests share setup or data, isolate that setup in fixtures instead.
 
 ---
 
-## Test Dependency
+## Test Dependencies
 
-Test dependency allows you to specify dependencies between test methods, ensuring that certain tests are executed only after their dependencies have passed. This helps in creating a logical flow of test execution and ensures that tests are run in the correct order.
+The `pytest-dependency` plugin can skip a dependent test when a required test fails or is skipped.
 
-Before using test dependency, you need to install the pytest-dependency plugin. You can install it using pip:
+Install and register the plugin:
 
-```cmd
-pip install pytest-dependency
+```bash
+python -m pip install pytest-dependency
 ```
-
-You can use the `@pytest.mark.dependency()` decorator to mark test methods as dependent on other tests. If a depended test method fails, the dependent test method will be skipped.
-
-In this example, the test_login(), test_search(), test_advsearch(), and test_logout() methods are marked as dependent on other test methods using the `@pytest.mark.dependency(depends=...)` decorator:
 
 ```python
 import pytest
 
-class TestClass:
-    """
-    Using the decorator @pytest.mark.dependency() for dependency test methods.
-    If a depended test method fails, the dependent test method will be skipped.
-    """
+@pytest.mark.dependency()
+def test_open_app():
+    assert True
 
-    @pytest.mark.dependency()
-    def test_openapp(self):
-        assert True
-
-    @pytest.mark.dependency(depends=['TestClass::test_openapp'])
-    def test_login(self):
-        assert True
-
-    @pytest.mark.dependency(depends=['TestClass::test_login'])
-    def test_search(self):
-        assert False
-
-    @pytest.mark.dependency(depends=['TestClass::test_login', 'TestClass::test_search'])
-    def test_advsearch(self):
-        assert True
-
-    @pytest.mark.dependency(depends=['TestClass::test_login'])
-    def test_logout(self):
-        assert True
+@pytest.mark.dependency(depends=["test_open_app"])
+def test_login():
+    assert True
 ```
+
+For class dependencies, dependencies can use the test node ID:
+
+```python
+@pytest.mark.dependency(depends=["TestClass::test_openapp"])
+def test_login(self):
+    assert True
+```
+
+Dependencies make suite failures harder to diagnose and should be used sparingly. Prefer fixtures and independent tests.
 
 ---
 
 ## Parallel Execution
 
-Pytest allows you to execute tests in parallel using the pytest-xdist plugin. Parallel execution can significantly reduce the overall test execution time, especially when running a large number of tests.
+The `pytest-xdist` plugin runs tests across multiple workers:
 
-#### Installing the pytest-xdist Plugin
-
-Before using parallel execution, you need to install the pytest-xdist plugin. You can install it using pip:
-
-```cmd
-pip install pytest-xdist
+```bash
+python -m pip install pytest-xdist
+pytest -n 3 -v -s Part_2/test_parallel.py
 ```
 
-#### Running Tests in Parallel
+Use `-n auto` to start a worker for each available CPU:
 
-To execute tests in parallel, use the -n option followed by the number of workers (CPU cores) you want to allocate for test execution. For example, to allocate 3 workers, you can run the following command:
-
-```cmd
-pytest -n=3 -v -s modules/test_parallel.py
+```bash
+pytest -n auto
 ```
 
-#### Notes:
+Tests run in parallel must not share mutable files or browser state unless the state is isolated for each worker. For example:
 
-- **Number of Workers**: Specify the number of workers using the -n option. The number of workers should be based on the available CPU cores and the nature of the tests. Allocating too many workers can decrease performance.
-- **Optimal Worker Count**: Typically, allocating 3-5 workers is recommended. However, you may need to adjust the number of workers based on the complexity of your test suite and available system resources.
-- **Test Method Allocation**: The -n option allocates workers to run tests in parallel. Each worker executes a subset of tests simultaneously. Ensure that your test methods are designed to run independently and do not have dependencies that could cause conflicts in parallel execution.
+```bash
+pytest -n 4 -v -m "sanity"
+```
 
 ---
 
 ## Parameterization
 
-Parameterization is a way to run a test case multiple times with different input values. It increases the coverage of the test by running the test with different inputs and also helps to reduce the code.
-
-In pytest, we use the `@pytest.mark.parametrize()` decorator for parameterization. The parameters are added in the decorator as shown below:
+The `@pytest.mark.parametrize` decorator runs one test with multiple sets of values:
 
 ```python
-@pytest.mark.parametrize('num1,num2', [(2,1), (2,2), (2,3), (2,4)])
-def test_calculation(self, num1, num2):
+import pytest
+
+@pytest.mark.parametrize(
+    "num1,num2",
+    [(2, 1), (2, 2), (2, 3), (2, 4)],
+)
+def test_calculation(num1, num2):
     assert num2 % num1 == 0
 ```
 
-In the above code, `num1` and `num2` are the parameters and `[(2,1), (2,2), (2,3), (2,4)]` are the values passed to these parameters. The test method `test_calculation` will run four times with different sets of `num1` and `num2`.
+Use descriptive parameter names and readable test IDs:
+
+```python
+@pytest.mark.parametrize(
+    "username,password",
+    [
+        pytest.param("Admin", "admin123", id="valid-admin"),
+        pytest.param("Admin", "wrong-password", id="invalid-password"),
+    ],
+)
+def test_login(username, password):
+    pass
+```
 
 ---
 
+## Command-Line Options
 
-## Generating HTML Reports with Pytest
+Custom command-line options are registered in `conftest.py` with `pytest_addoption`. A fixture can expose the option to tests.
 
-Pytest allows you to generate detailed HTML reports for your test runs. These reports can provide valuable insights into the test results and can be shared with your team. Here's how you can generate HTML reports with Pytest:
+```python
+# conftest.py
+import pytest
 
-#### Step 1: Install the pytest-html package
+def pytest_addoption(parser):
+    parser.addoption(
+        "--browser",
+        action="store",
+        default="chrome",
+        help="Browser name: chrome, edge, or firefox",
+    )
 
-The `pytest-html` package is a plugin for pytest that generates HTML reports. You can install it using pip:
-
-```bash
-pip install pytest-html
+@pytest.fixture
+def browser(request):
+    return request.config.getoption("--browser")
 ```
 
-#### Step 2: Run Pytest with the --html option
-
-You can generate an HTML report by running pytest with the `--html` option followed by the output file name:
+Use the option on the command line:
 
 ```bash
-pytest -v -s --html=path/to/filename.html path/to/test_name.py
+pytest -v -s Part_3/test_commandline.py --browser=firefox
 ```
 
-The HTML report will be saved to the file `path/to/filename.html`.
+The `Part_3` and `Part_4` fixtures contain Windows-specific driver paths. Replace those paths with Selenium Manager or a valid local driver path for your environment.
 
+---
+
+## Generating HTML Reports
+
+Install `pytest-html`:
+
+```bash
+python -m pip install pytest-html
+```
+
+Generate an HTML report:
+
+```bash
+pytest -v -s --html=reports/report.html --self-contained-html Part_3/test_commandline.py --browser=chrome
+```
+
+Custom environment details can be added through the pytest configuration hook:
+
+```python
+# conftest.py
+
+def pytest_configure(config):
+    metadata = getattr(config, "_metadata", None)
+    if metadata is not None:
+        metadata["Project Name"] = "Orange HRM"
+        metadata["Module Name"] = "Login Module"
+        metadata["Tester Name"] = "Gokul Dev P"
+```
+
+For pytest-html metadata behavior, verify the installed plugin version because metadata APIs and report styling have changed across releases.
+
+---
+
+## Page Object Model
+
+A Page Object Model (POM) separates page elements and user actions from test assertions.
+
+```python
+# loginpageobject.py
+from selenium.webdriver.common.by import By
+
+class LoginPage:
+    username = (By.ID, "Email")
+    password = (By.ID, "Password")
+    login_button = (By.CLASS_NAME, "login-button")
+
+    def __init__(self, driver):
+        self.driver = driver
+
+    def set_username(self, username):
+        element = self.driver.find_element(*self.username)
+        element.clear()
+        element.send_keys(username)
+
+    def set_password(self, password):
+        element = self.driver.find_element(*self.password)
+        element.clear()
+        element.send_keys(password)
+
+    def click_login(self):
+        self.driver.find_element(*self.login_button).click()
+```
+
+The test then calls page actions and keeps assertions in the test:
+
+```python
+# test_login.py
+from loginpageobject import LoginPage
+
+class TestLogin:
+    def test_valid_login(self, setup):
+        driver = setup
+        driver.get("https://example.com/login")
+
+        page = LoginPage(driver)
+        page.set_username("admin")
+        page.set_password("admin")
+        page.click_login()
+
+        assert "Dashboard" in driver.title
+```
+
+POM guidelines:
+
+1. Keep a page object limited to elements and actions for one page
+2. Do not place test assertions inside page methods
+3. Do not hardcode credentials or environment-specific URLs
+4. Use explicit waits instead of fixed sleeps
+5. Quit the browser in fixture teardown
+
+---
+
+## Troubleshooting
+
+- **No tests collected**: Verify that the file starts or ends with the test naming pattern and methods start with `test_`
+- **Unknown marker warning**: Register custom markers in `Part_2/pytest.ini` or a project-level `pytest.ini`
+- **Fixture not found**: Confirm the fixture is in scope or located in `conftest.py`
+- **Selenium driver error**: Update the browser and driver, or use Selenium Manager
+- **Browser path error**: Replace the hardcoded `D:\Development\...` paths with an environment-specific path
+- **Plugin not recognized**: Install it in the active virtual environment with `python -m pip install`
+- **Parallel test conflict**: Isolate browser instances, shared files, databases, and external resources per worker
